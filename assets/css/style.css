@@ -34,9 +34,9 @@
   --surface: #ffffff;
   --ink: #1b1720;
   --ink-soft: #57505f;
-  --ink-faint: #837b8d;
+  --ink-faint: #6d6577;
   --accent: #b3801f;
-  --accent-dark: #8f6519;
+  --accent-dark: #8a6117;
   --dark: #191521;
   --dark-2: #221c2e;
   --on-dark: #f5f1ea;
@@ -1052,7 +1052,11 @@ details.faq-item .faq-body p:last-child { margin-bottom: 0; }
   background: var(--led);
 }
 
+.cta-band h1,
 .cta-band h2 { color: #fff; margin: 0; }
+
+/* 404 en bedankt: hoofdkop in dezelfde maat als de andere banden */
+.cta-band h1 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); }
 
 .cta-band p { color: var(--on-dark-soft); margin: 0; max-width: 46em; }
 
@@ -1133,7 +1137,7 @@ details.faq-item .faq-body p:last-child { margin-bottom: 0; }
   height: fit-content;
 }
 
-.contact-aside h3 { color: #fff; margin-top: 0; }
+.contact-aside h2 { color: #fff; margin-top: 0; font-size: 1.25rem; }
 
 .contact-aside p { color: var(--on-dark-soft); }
 
@@ -1301,7 +1305,7 @@ details.faq-item .faq-body p:last-child { margin-bottom: 0; }
 
 .stat-row .stat span { color: var(--ink-faint); font-size: 0.95rem; }
 
-/* --- Tijdelijk beoordelingsscherm (preview voor Arjan) --- */
+/* --- Alleen voor schermlezers --- */
 
 .sr-only {
   position: absolute;
