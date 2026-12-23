@@ -192,6 +192,9 @@ a:hover { color: var(--ink); }
   background: var(--led);
 }
 
+/* Bruiloft en Bedrijfsfeest passen niet in de brede menubalk; ze staan in het uitklapmenu en de voettekst. */
+.site-nav .nav-klein { display: none; }
+
 .nav-cta {
   background: var(--ink);
   color: #fff !important;
@@ -262,6 +265,7 @@ a:hover { color: var(--ink); }
     box-shadow: var(--shadow);
   }
   .nav-open .site-nav { display: block; }
+  .site-nav .nav-klein { display: block; }
   .site-nav ul {
     flex-direction: column;
     align-items: stretch;
@@ -890,6 +894,21 @@ html.intro-pending .hero-inner { animation: pk-rise 0.7s ease-out 1.9s both; }
   color: var(--ink-soft);
 }
 
+/* Regel met links onder een blok */
+.meer-links { margin: 2rem 0 0; text-align: center; color: var(--ink-soft); }
+
+/* Rekenvoorbeeld op de bruiloftpagina */
+.kosten { align-items: start; }
+
+.kosten .legal-table { margin: 0; }
+
+.kosten p { color: var(--ink-soft); }
+
+.kosten td:last-child,
+.kosten th:last-child { text-align: right; white-space: nowrap; }
+
+.kosten tfoot td { font-weight: 600; color: var(--ink); border-top: 2px solid var(--ink); }
+
 /* --- Galerij --- */
 
 .gallery {
@@ -1011,6 +1030,12 @@ details.faq-item .faq-body p:last-child { margin-bottom: 0; }
   object-fit: cover;
   aspect-ratio: 4 / 5;
 }
+
+.media-split figure { margin: 0; }
+
+.media-split figure img { height: auto; }
+
+.media-split figcaption { margin-top: 0.8rem; font-size: 0.92rem; color: var(--ink-faint); }
 
 .media-split .content h2 { margin-top: 0; }
 

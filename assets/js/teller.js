@@ -35,7 +35,7 @@
   keuze();
   window.addEventListener("hashchange", keuze);
 
-  var PAGINAS = ["pakketten", "over-ons", "projecten", "faq", "contact", "bedankt", "algemene-voorwaarden", "privacy"];
+  var PAGINAS = ["pakketten", "photobooth-bruiloft", "photobooth-bedrijfsfeest", "over-ons", "projecten", "faq", "contact", "bedankt", "algemene-voorwaarden", "privacy"];
   function naam(pad) {
     var p = pad.replace(/^\//, "").replace(/\.html$/, "");
     if (p === "" || p === "index") return "home";

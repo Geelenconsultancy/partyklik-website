@@ -14,7 +14,8 @@
 import { overzicht } from "./overzicht.js";
 
 export const PAGINAS = {
-  home: "Home", pakketten: "Pakketten", "over-ons": "Over ons", projecten: "Projecten", faq: "Veelgestelde vragen",
+  home: "Home", pakketten: "Pakketten",
+  "photobooth-bruiloft": "Bruiloft", "photobooth-bedrijfsfeest": "Bedrijfsfeest", "over-ons": "Over ons", projecten: "Projecten", faq: "Veelgestelde vragen",
   contact: "Contact en offerte", bedankt: "Bedankt", "algemene-voorwaarden": "Voorwaarden", privacy: "Privacy", 404: "Pagina niet gevonden",
 };
 export const BRONNEN = {
