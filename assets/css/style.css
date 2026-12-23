@@ -609,6 +609,7 @@ html.intro-pending .hero-inner { animation: pk-rise 0.7s ease-out 1.9s both; }
 .section-dark p { color: var(--on-dark-soft); }
 
 /* In donkere secties: lichte tekstkleuren laten winnen van de licht-sectie-regels */
+.section-dark .section-head p { color: var(--on-dark-soft); }
 .section-dark .section-head .kicker { color: #e9c05e; }
 .section-dark .media-split .content p:not(.kicker) { color: var(--on-dark-soft); }
 .section-dark .checklist { color: var(--on-dark-soft); }
