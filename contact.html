@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://partyklik.nl/contact.html">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <meta name="theme-color" content="#191521">
-  <link rel="stylesheet" href="assets/css/style.css?v=18">
+  <link rel="stylesheet" href="assets/css/style.css?v=19">
   <!-- Zonder JavaScript is het toelichtingsveld bij 'Anders' altijd zichtbaar. -->
   <noscript><style>#veld-soort-anders[hidden]{display:grid}</style></noscript>
   <script>try{if(!sessionStorage.getItem("pk-intro"))document.documentElement.classList.add("intro-pending")}catch(e){}</script>
@@ -223,6 +223,7 @@
   </footer>
 
   <script src="assets/js/main.js?v=6" defer></script>
+  <script src="assets/js/teller.js?v=1" defer></script>
   <script>
     // Pakket-voorkeuze uit URL (bijv. contact.html?pakket=premium)
     (function () {
@@ -345,6 +346,7 @@
           })
           .then(function (gelukt) {
             window.clearTimeout(timer);
+            if (window.pkTel) window.pkTel("formulier", gelukt ? "verstuurd" : "mislukt");
             if (gelukt) {
               window.location.href = "bedankt.html";
             } else {
