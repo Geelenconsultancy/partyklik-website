@@ -1,0 +1,27 @@
+name = "partyklik-teller"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+
+# Geen logboek per bezoek: daar zouden technische gegevens van bezoekers in staan.
+[observability]
+enabled = false
+
+# De database met dagtotalen. Het id komt uit `npx wrangler d1 create partyklik-teller`
+# en is geen geheim. Het wachtwoord van het overzicht staat hier NIET, maar als secret:
+#   npx wrangler secret put OVERZICHT_WACHTWOORD
+[[d1_databases]]
+binding = "DB"
+database_name = "partyklik-teller"
+database_id = "NOG-INVULLEN-BIJ-LIVEGANG"
+
+# Rem per adres, ongeveer: 120 tellingen en 20 keer het overzicht openen per minuut.
+# Vereist wrangler 4.36 of nieuwer; een oudere versie slaat de rem zonder melding over.
+[[ratelimits]]
+name = "REM_TELLEN"
+namespace_id = "1001"
+simple = { limit = 120, period = 60 }
+
+[[ratelimits]]
+name = "REM_INLOGGEN"
+namespace_id = "1002"
+simple = { limit = 20, period = 60 }

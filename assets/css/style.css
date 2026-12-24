@@ -34,9 +34,9 @@
   --surface: #ffffff;
   --ink: #1b1720;
   --ink-soft: #57505f;
-  --ink-faint: #837b8d;
+  --ink-faint: #6d6577;
   --accent: #b3801f;
-  --accent-dark: #8f6519;
+  --accent-dark: #8a6117;
   --dark: #191521;
   --dark-2: #221c2e;
   --on-dark: #f5f1ea;
@@ -192,6 +192,9 @@ a:hover { color: var(--ink); }
   background: var(--led);
 }
 
+/* Bruiloft en Bedrijfsfeest passen niet in de brede menubalk; ze staan in het uitklapmenu en de voettekst. */
+.site-nav .nav-klein { display: none; }
+
 .nav-cta {
   background: var(--ink);
   color: #fff !important;
@@ -262,6 +265,7 @@ a:hover { color: var(--ink); }
     box-shadow: var(--shadow);
   }
   .nav-open .site-nav { display: block; }
+  .site-nav .nav-klein { display: block; }
   .site-nav ul {
     flex-direction: column;
     align-items: stretch;
@@ -547,6 +551,7 @@ html.intro-pending .hero-inner { animation: pk-rise 0.7s ease-out 1.9s both; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 0.5rem;
   font-family: var(--font-head);
   font-weight: 700;
@@ -604,6 +609,7 @@ html.intro-pending .hero-inner { animation: pk-rise 0.7s ease-out 1.9s both; }
 .section-dark p { color: var(--on-dark-soft); }
 
 /* In donkere secties: lichte tekstkleuren laten winnen van de licht-sectie-regels */
+.section-dark .section-head p { color: var(--on-dark-soft); }
 .section-dark .section-head .kicker { color: #e9c05e; }
 .section-dark .media-split .content p:not(.kicker) { color: var(--on-dark-soft); }
 .section-dark .checklist { color: var(--on-dark-soft); }
@@ -826,6 +832,11 @@ html.intro-pending .hero-inner { animation: pk-rise 0.7s ease-out 1.9s both; }
   color: #e9c05e;
 }
 
+/* Smalle telefoons: label boven de naam, anders lopen ze door elkaar. */
+@media (max-width: 380px) {
+  .price-card .badge { position: static; margin: 0 0 0.4rem; }
+}
+
 .price-card h3 { font-size: 1.3rem; margin-bottom: 0.1em; }
 
 .price-card .tagline { font-size: 0.95rem; color: var(--ink-faint); margin-bottom: 1.1rem; }
@@ -883,6 +894,21 @@ html.intro-pending .hero-inner { animation: pk-rise 0.7s ease-out 1.9s both; }
   font-size: 0.95rem;
   color: var(--ink-soft);
 }
+
+/* Regel met links onder een blok */
+.meer-links { margin: 2rem 0 0; text-align: center; color: var(--ink-soft); }
+
+/* Rekenvoorbeeld op de bruiloftpagina */
+.kosten { align-items: start; }
+
+.kosten .legal-table { margin: 0; }
+
+.kosten p { color: var(--ink-soft); }
+
+.kosten td:last-child,
+.kosten th:last-child { text-align: right; white-space: nowrap; }
+
+.kosten tfoot td { font-weight: 600; color: var(--ink); border-top: 2px solid var(--ink); }
 
 /* --- Galerij --- */
 
@@ -1006,6 +1032,12 @@ details.faq-item .faq-body p:last-child { margin-bottom: 0; }
   aspect-ratio: 4 / 5;
 }
 
+.media-split figure { margin: 0; }
+
+.media-split figure img { height: auto; }
+
+.media-split figcaption { margin-top: 0.8rem; font-size: 0.92rem; color: var(--ink-faint); }
+
 .media-split .content h2 { margin-top: 0; }
 
 .media-split .content p { color: var(--ink-soft); }
@@ -1046,7 +1078,11 @@ details.faq-item .faq-body p:last-child { margin-bottom: 0; }
   background: var(--led);
 }
 
+.cta-band h1,
 .cta-band h2 { color: #fff; margin: 0; }
+
+/* 404 en bedankt: hoofdkop in dezelfde maat als de andere banden */
+.cta-band h1 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); }
 
 .cta-band p { color: var(--on-dark-soft); margin: 0; max-width: 46em; }
 
@@ -1127,7 +1163,7 @@ details.faq-item .faq-body p:last-child { margin-bottom: 0; }
   height: fit-content;
 }
 
-.contact-aside h3 { color: #fff; margin-top: 0; }
+.contact-aside h2 { color: #fff; margin-top: 0; font-size: 1.25rem; }
 
 .contact-aside p { color: var(--on-dark-soft); }
 
@@ -1295,7 +1331,7 @@ details.faq-item .faq-body p:last-child { margin-bottom: 0; }
 
 .stat-row .stat span { color: var(--ink-faint); font-size: 0.95rem; }
 
-/* --- Tijdelijk beoordelingsscherm (preview voor Arjan) --- */
+/* --- Alleen voor schermlezers --- */
 
 .sr-only {
   position: absolute;
@@ -1328,6 +1364,11 @@ details.faq-item .faq-body p:last-child { margin-bottom: 0; }
   transform: scale(1.08);
   color: #fff;
   box-shadow: 0 14px 30px -10px rgba(37, 211, 102, 0.85), 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Ruimte onder de voettekst, zodat de WhatsApp-knop de laatste regel niet bedekt. */
+@media (max-width: 860px) {
+  .site-footer { padding-bottom: 6rem; }
 }
 
 .wa-fab svg {
@@ -1534,6 +1575,23 @@ details.faq-item .faq-body p:last-child { margin-bottom: 0; }
 }
 
 .legal-table tr:last-child td { border-bottom: 0; }
+
+/* Smalle telefoons: de opslagtabel in de privacyverklaring paste niet en schoof de pagina opzij. */
+@media (max-width: 480px) {
+  .legal-note { padding: 0.8rem; }
+  .legal-table th,
+  .legal-table td { padding: 0.55rem 0.4rem; }
+  .legal-table th { font-size: 0.8rem; letter-spacing: 0; text-transform: none; }
+  .legal-note .legal-table thead { display: none; }
+  .legal-note .legal-table,
+  .legal-note .legal-table tbody,
+  .legal-note .legal-table tr,
+  .legal-note .legal-table td { display: block; }
+  .legal-note .legal-table td { border-bottom: 0; padding: 0.15rem 0; }
+  .legal-note .legal-table tr { padding: 0.7rem 0; border-bottom: 1px solid rgba(27, 23, 32, 0.1); }
+  .legal-note .legal-table tr:last-child { border-bottom: 0; }
+  .legal-note .legal-table td:last-child::before { content: "Hoe lang: "; font-weight: 700; }
+}
 
 .legal-meta {
   font-size: 0.92rem;

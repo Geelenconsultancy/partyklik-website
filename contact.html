@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://partyklik.nl/contact.html">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <meta name="theme-color" content="#191521">
-  <link rel="stylesheet" href="assets/css/style.css?v=18">
+  <link rel="stylesheet" href="assets/css/style.css?v=20">
   <!-- Zonder JavaScript is het toelichtingsveld bij 'Anders' altijd zichtbaar. -->
   <noscript><style>#veld-soort-anders[hidden]{display:grid}</style></noscript>
   <script>try{if(!sessionStorage.getItem("pk-intro"))document.documentElement.classList.add("intro-pending")}catch(e){}</script>
@@ -35,6 +35,8 @@
         <ul>
           <li><a href="./">Home</a></li>
           <li><a href="pakketten.html">Pakketten</a></li>
+          <li class="nav-klein"><a href="photobooth-bruiloft.html">Bruiloft</a></li>
+          <li class="nav-klein"><a href="photobooth-bedrijfsfeest.html">Bedrijfsfeest</a></li>
           <li><a href="over-ons.html">Over ons</a></li>
           <li><a href="projecten.html">Projecten</a></li>
           <li><a href="faq.html">Veelgestelde vragen</a></li>
@@ -98,6 +100,7 @@
               <div class="field">
                 <label for="soort">Soort evenement</label>
                 <select id="soort" name="Soort evenement">
+                  <option value="">Maak een keuze</option>
                   <option>Bruiloft</option>
                   <option>Verjaardag</option>
                   <option>Bedrijfsfeest</option>
@@ -143,7 +146,7 @@
           </form>
 
           <aside class="contact-aside">
-            <h3>Liever direct contact?</h3>
+            <h2>Liever direct contact?</h2>
             <ul>
               <li>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
@@ -191,6 +194,8 @@
           <h4>Menu</h4>
           <ul>
             <li><a href="pakketten.html">Pakketten &amp; prijzen</a></li>
+            <li><a href="photobooth-bruiloft.html">Photobooth voor je bruiloft</a></li>
+            <li><a href="photobooth-bedrijfsfeest.html">Photobooth voor je bedrijfsfeest</a></li>
             <li><a href="over-ons.html">Over ons</a></li>
             <li><a href="projecten.html">Projecten &amp; plannen</a></li>
             <li><a href="faq.html">Veelgestelde vragen</a></li>
@@ -222,15 +227,19 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=6" defer></script>
+  <script src="assets/js/main.js?v=7" defer></script>
+  <script src="assets/js/teller.js?v=2" defer></script>
   <script>
-    // Pakket-voorkeuze uit URL (bijv. contact.html?pakket=premium)
+    // Voorkeuze uit de URL, bijv. contact.html?soort=Bruiloft&pakket=premium. Onbekende waarden negeren.
     (function () {
-      var p = new URLSearchParams(location.search).get("pakket");
-      if (p) {
-        var sel = document.getElementById("pakket");
-        if (sel) sel.value = p;
-      }
+      var params = new URLSearchParams(location.search);
+      ["pakket", "soort"].forEach(function (id) {
+        var sel = document.getElementById(id);
+        var waarde = params.get(id);
+        if (!sel || !waarde) return;
+        var bestaat = Array.prototype.some.call(sel.options, function (o) { return o.value === waarde; });
+        if (bestaat) sel.value = waarde;
+      });
     })();
 
     // 'Anders' gekozen bij soort evenement: extra veld tonen en verplicht maken.
@@ -345,6 +354,7 @@
           })
           .then(function (gelukt) {
             window.clearTimeout(timer);
+            if (window.pkTel) window.pkTel("formulier", gelukt ? "verstuurd" : "mislukt");
             if (gelukt) {
               window.location.href = "bedankt.html";
             } else {

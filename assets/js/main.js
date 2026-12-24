@@ -113,6 +113,11 @@
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", open ? "Menu sluiten" : "Menu openen");
     });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !document.body.classList.contains("nav-open")) return;
+      toggle.click();
+      toggle.focus();
+    });
   }
 
   // Lightbox voor galerijfoto's
@@ -121,21 +126,27 @@
     var box = document.createElement("div");
     box.className = "lightbox";
     box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-label", "Fotoweergave");
     box.innerHTML =
       '<img alt=""><button type="button" aria-label="Sluiten">×</button>';
     document.body.appendChild(box);
     var img = box.querySelector("img");
+    var geopend = null; // de foto waar de focus na sluiten naar terug moet
 
     function close() {
+      if (!geopend) return;
       box.classList.remove("open");
       document.body.classList.remove("lightbox-open");
-      img.src = "";
+      img.removeAttribute("src");
+      geopend.focus();
+      geopend = null;
     }
 
     links.forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
+        geopend = a;
         img.src = a.getAttribute("href");
         img.alt = a.querySelector("img") ? a.querySelector("img").alt : "";
         box.classList.add("open");
@@ -149,6 +160,11 @@
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") close();
+      // De sluitknop is het enige bedienbare element: focus blijft binnen de fotoweergave.
+      if (e.key === "Tab" && geopend) {
+        e.preventDefault();
+        box.querySelector("button").focus();
+      }
     });
   }
 })();

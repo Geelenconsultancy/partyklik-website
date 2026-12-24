@@ -18,11 +18,14 @@ en open http://localhost:8000.
 |---|---|
 | `index.html` | Homepage met hero, USP's, pakketten en galerij |
 | `pakketten.html` | Prijzen en pakketten (Basic/Standaard/Premium) |
+| `photobooth-bruiloft.html` | Landingspagina voor bruiloften |
+| `photobooth-bedrijfsfeest.html` | Landingspagina voor bedrijfsfeesten |
 | `over-ons.html` | Het verhaal van PartyKlik |
 | `projecten.html` | Galerij, samenwerkingen en toekomstplannen |
 | `faq.html` | Veelgestelde vragen (incl. FAQPage-schema) |
 | `contact.html` | Offerteformulier en contactinfo |
 | `formulier-worker/` | Verzender van het offerteformulier (Cloudflare Worker + Resend); draait apart bij Cloudflare |
+| `teller-worker/` | Bezoekteller zonder cookies (Cloudflare Worker + D1); draait apart bij Cloudflare |
 | `privacy.html` | Privacy- en cookieverklaring |
 | `algemene-voorwaarden.html` | Algemene voorwaarden (16 artikelen) |
 | `assets/` | CSS, JS, geoptimaliseerde foto's en fonts |
